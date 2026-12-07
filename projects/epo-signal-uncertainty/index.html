@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When is one shrinkage parameter enough? Signal uncertainty in Enhanced Portfolio Optimization | Shuchen Meng</title>
+  <meta name="description" content="Enhanced Portfolio Optimization treats every signal as equally reliable. Does estimating a separate uncertainty for each asset improve portfolio decisions after estimation error and trading costs?">
+  <link rel="canonical" href="https://mengmeng12.github.io/projects/epo-signal-uncertainty/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shuchen Meng">
+  <meta property="og:title" content="When is one shrinkage parameter enough? Signal uncertainty in Enhanced Portfolio Optimization | Shuchen Meng">
+  <meta property="og:description" content="Enhanced Portfolio Optimization treats every signal as equally reliable. Does estimating a separate uncertainty for each asset improve portfolio decisions after estimation error and trading costs?">
+  <meta property="og:url" content="https://mengmeng12.github.io/projects/epo-signal-uncertainty/">
+  <meta property="og:image" content="https://mengmeng12.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shuchen Meng: quantitative trading, execution, and market microstructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&family=Playfair+Display:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=12">
+</head>
+<body>
+
+<header class="page-head">
+  <nav class="site-nav" aria-label="Site">
+    <a class="home" href="/">Shuchen Meng</a>
+    <ul>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/statement/">Statement</a></li>
+      <li><a href="/glance/">At a glance</a></li>
+    </ul>
+  </nav>
+  <div class="page-title">
+    <p class="crumb"><a href="/projects/">Projects</a></p>
+    <h1>When is one shrinkage parameter enough?</h1>
+    <p class="lede">Enhanced Portfolio Optimization treats every signal as equally reliable. Does estimating a separate uncertainty for each asset improve portfolio decisions once that uncertainty has to be estimated and trading costs are paid?</p>
+    <p class="meta">Python, portfolio optimization, bootstrap inference, 2026. Team of three, FRE 6123 Financial Risk Management, NYU Tandon. <a href="https://github.com/mengmeng12/epo-signal-uncertainty">Code on GitHub</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="doc">
+    <dl class="stats">
+      <div><dt>gross Sharpe, raw optimizer → replicated EPO</dt><dd>0.32 → 0.77</dd></div>
+      <div><dt>oracle utility lost by the best scalar, simulation</dt><dd>12–29%</dd></div>
+      <div><dt>net annual gain, 1970–2018 / 2019–2025</dt><dd>+18 / −44&nbsp;bp</dd></div>
+    </dl>
+
+    <h2>The question</h2>
+    <p>Mean–variance optimization amplifies noise in expected returns. Enhanced Portfolio Optimization (Pedersen, Babu and Levine, 2021) fixes this with a single shrinkage parameter, which implicitly assumes every asset's signal is equally uncertain. We asked when that one number preserves the portfolio decision, and whether estimating a separate uncertainty for each asset adds value once the estimate is itself noisy and turnover costs money.</p>
+
+    <h2>Approach</h2>
+    <ul>
+      <li><b>Replication.</b> Monthly 49 French industry portfolios with a 12-month momentum signal, 1942–2018, with the shrinkage parameter re-selected each January from the preceding 60 months.</li>
+      <li><b>Theory and simulation.</b> In a 49-asset Gaussian model with known uncertainty, compare the heterogeneous allocation with the best possible scalar under the same information, over 1,000 paired draws per setting.</li>
+      <li><b>Uncertainty estimator.</b> Per-industry OLS forecasts on 120 months, refit 200 times on shared 12-month bootstrap blocks; the variance of the fitted conditional mean becomes each industry's relative uncertainty.</li>
+      <li><b>Matched backtest.</b> Scalar and heterogeneous portfolios share forecasts, covariance, universe, risk aversion and the selected shrinkage, so only the uncertainty profile differs. 10&nbsp;bp per dollar traded and 50&nbsp;bp a year on shorts.</li>
+      <li><b>Inference.</b> Net certainty-equivalent differences with 1,000 paired moving-block bootstrap draws, reported separately for 1970–2018 and 2019–2025.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Period</th><th>Net CE, scalar</th><th>Net CE, heterogeneous</th><th>Difference</th><th>95% interval</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1970–2018</td><td>232</td><td>250</td><td>+18</td><td>−85 to +88</td></tr>
+          <tr><td>2019–2025</td><td>586</td><td>543</td><td>−44</td><td>−149 to +57</td></tr>
+        </tbody>
+        <caption>Annual basis points, common 10% volatility target and gross cap of 3, net of trading and borrow costs.</caption>
+      </table>
+    </div>
+    <p>Accurate asset-specific uncertainty is worth having: with known inputs, even the best scalar gives up 12–29% of oracle utility. On historical data, though, the estimated profile does not deliver a consistent net gain. Both intervals include zero, and higher trading costs shrink the early-period gain toward zero. The estimated uncertainty is widely dispersed, yet the portfolios keep closely aligned risk directions, with correlations of 0.95 and 0.99. The evidence supports keeping scalar EPO as the practical baseline for this forecast and these trading rules.</p>
+
+    <h2>My part</h2>
+    <p>I built the uncertainty estimator, the matched empirical backtest, the bootstrap evaluation and the position-sizing robustness checks, then integrated the team's replication and simulation work into the final paper.</p>
+
+    <h2>What I learned</h2>
+    <p>A result that does not beat the baseline still has to hold up. Holding everything but the uncertainty profile fixed, and reporting intervals instead of point estimates, is what turned a small, noisy difference into a clear answer: the scalar is good enough here.</p>
+
+    <h2>Next</h2>
+    <p>Forecasts with real cross-sectional skill, other asset classes, and uncertainty estimates that capture forecast bias as well as sampling variance.</p>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="/projects/avellaneda-stoikov/">Previous: Avellaneda–Stoikov market making on intraday replay</a>
+      <a class="next" href="/projects/smollm2-tool-use/">Next: Teaching a small LLM to call a Black–Scholes pricer</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <p>Shuchen Meng, New York</p>
+</footer>
+
+</body>
+</html>
