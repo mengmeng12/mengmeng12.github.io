@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Shuchen Meng</title>
-  <meta name="description" content="Execution, market making, regime-aware allocation, portfolio optimization, and teaching small language models to use quantitative tools.">
+  <meta name="description" content="Execution, stock return prediction, market making, portfolio optimization, financial language models, and regime-aware trading.">
   <link rel="canonical" href="https://mengmeng12.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shuchen Meng">
   <meta property="og:title" content="Projects | Shuchen Meng">
-  <meta property="og:description" content="Execution, market making, regime-aware allocation, portfolio optimization, and teaching small language models to use quantitative tools.">
+  <meta property="og:description" content="Execution, stock return prediction, market making, portfolio optimization, financial language models, and regime-aware trading.">
   <meta property="og:url" content="https://mengmeng12.github.io/projects/">
   <meta property="og:image" content="https://mengmeng12.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   </nav>
   <div class="page-title">
     <h1>Projects</h1>
-    <p class="lede">Execution, market making, regime-aware allocation, portfolio optimization, and teaching small language models to use quantitative tools. Each project has its own page with the question, the method, and the numbers.</p>
+    <p class="lede">Execution, stock return prediction, market making, portfolio optimization, financial language models, and regime-aware trading. Each project has its own page with the question, the method, and the numbers.</p>
   </div>
 </header>
 
@@ -46,14 +46,14 @@
   <section id="projects">
     <ul class="projects">
       <li>
-        <h3><a href="/projects/regime-platform/">Regime-aware multi-strategy trading and execution platform</a></h3>
-        <p>A team build that decides how much risk a set of concentrated strategies should carry, and how to execute it. We compared macro/half-life, rule-based, and Gaussian HMM regime classifiers; a sticky prior with an asymmetric three-day dwell cut regime switches from 243 to 14 while keeping all 106 defensive days. Exposure is set by three continuous risk scalars (portfolio covariance, strategy health, execution conditions) and routed through a one-minute parent/child order simulator, then reconciled against Alpaca paper trading.</p>
-        <p class="meta">Python, HMM, execution simulation, 2026. Industry-sponsored capstone; the code lives in a private repository managed by the program.</p>
-      </li>
-      <li>
         <h3><a href="/projects/vwap-execution/">VWAP execution research engine</a></h3>
         <p>A multithreaded C++ engine that builds 15-minute intraday volume profiles from more than 2&nbsp;GB of SPY tick data with MapReduce-style aggregation, then schedules a 50,000-share parent order across the day. Benchmarked against market VWAP, the baseline schedule lands at 5.14&nbsp;bps of implementation shortfall.</p>
         <p class="meta">C++, multithreading, 2026</p>
+      </li>
+      <li>
+        <h3><a href="/projects/stock-return-prediction/">Stock return prediction</a></h3>
+        <p>Can a neural network forecast tomorrow’s AAPL return better than the historical average? I compared GRU, LSTM, and causal CNN models, then tested the frozen CNN on 252 trading days in 2024. The historical mean had a lower forecast error. Volatility was easier to predict, so I also tested whether adjusting exposure for risk improved trading results after costs.</p>
+        <p class="meta">Python, PyTorch, time series, 2026</p>
       </li>
       <li>
         <h3><a href="/projects/avellaneda-stoikov/">Avellaneda–Stoikov market making on intraday replay</a></h3>
@@ -74,6 +74,11 @@
         <h3><a href="/projects/finbert-sentiment/">Financial sentiment with DistilBERT</a></h3>
         <p>Five fine-tuning regimes on Financial PhraseBank, from a frozen backbone to LoRA, with calibration, ensembling, and significance tests to explain why macro-F1 stalls near 0.95.</p>
         <p class="meta">PyTorch, NLP, 2026</p>
+      </li>
+      <li>
+        <h3><a href="/projects/regime-platform/">Regime-aware multi-strategy trading and execution platform</a></h3>
+        <p>A team build that decides how much risk a set of concentrated strategies should carry, and how to execute it. We compared macro/half-life, rule-based, and Gaussian HMM regime classifiers; a sticky prior with an asymmetric three-day dwell cut regime switches from 243 to 14 while keeping all 106 defensive days. Exposure is set by three continuous risk scalars (portfolio covariance, strategy health, execution conditions) and routed through a one-minute parent/child order simulator, then reconciled against Alpaca paper trading.</p>
+        <p class="meta">Python, HMM, execution simulation, 2026. Industry-sponsored capstone; the code lives in a private repository managed by the program.</p>
       </li>
     </ul>
   </section>
