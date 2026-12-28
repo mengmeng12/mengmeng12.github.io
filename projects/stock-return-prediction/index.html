@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock return prediction | Shuchen Meng</title>
+  <meta name="description" content="Can a neural network beat the historical mean when forecasting tomorrow’s AAPL return?">
+  <link rel="canonical" href="https://mengmeng12.github.io/projects/stock-return-prediction/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shuchen Meng">
+  <meta property="og:title" content="Stock return prediction | Shuchen Meng">
+  <meta property="og:description" content="Can a neural network beat the historical mean when forecasting tomorrow’s AAPL return?">
+  <meta property="og:url" content="https://mengmeng12.github.io/projects/stock-return-prediction/">
+  <meta property="og:image" content="https://mengmeng12.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shuchen Meng: quantitative trading, execution, and market microstructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&family=Playfair+Display:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=12">
+</head>
+<body>
+
+<header class="page-head">
+  <nav class="site-nav" aria-label="Site">
+    <a class="home" href="/">Shuchen Meng</a>
+    <ul>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/statement/">Statement</a></li>
+      <li><a href="/glance/">At a glance</a></li>
+    </ul>
+  </nav>
+  <div class="page-title">
+    <p class="crumb"><a href="/projects/">Projects</a></p>
+    <h1>Stock return prediction</h1>
+    <p class="lede">Can a neural network beat the historical mean when forecasting tomorrow’s AAPL return?</p>
+    <p class="meta">Python, PyTorch, Fall 2026. <a href="https://github.com/mengmeng12/stock-return-prediction-ml">Code on GitHub</a> · <a href="https://github.com/mengmeng12/stock-return-prediction-ml/blob/main/Stock_Prediction_Assignment.ipynb">Notebook with results</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="doc">
+    <dl class="stats">
+      <div><dt>trading days in the 2024 test set</dt><dd>252</dd></div>
+      <div><dt>forecast MSE, frozen CNN</dt><dd>2.10 × 10⁻⁴</dd></div>
+      <div><dt>forecast MSE, historical mean</dt><dd>2.03 × 10⁻⁴</dd></div>
+    </dl>
+
+    <h2>The forecast</h2>
+    <p>Each evening, given prices through that day, what simple return should I predict for Apple tomorrow? Two forecasts are hard to beat. One always predicts zero. The other uses the historical average return. I wanted to know whether a model that learns the sequence of recent price moves could improve on either one.</p>
+
+    <h2>How I tested it</h2>
+    <p>I compared a GRU, an LSTM, and a causal convolutional network with similar model budgets. I kept 2024 out of model selection, froze the CNN, and evaluated it one trading day at a time. The offline prediction code uses only prices available before the day it predicts.</p>
+    <p>On the same 252 days, the CNN had a mean squared error of 2.10 × 10⁻⁴. Predicting zero scored 2.05 × 10⁻⁴ and the historical mean scored 2.03 × 10⁻⁴. Lower is better. I compared daily squared errors in pairs and resampled blocks of consecutive days to preserve short-run dependence. Both intervals for the CNN’s excess error stayed above zero.</p>
+
+    <h2>Could better risk forecasts help a trader?</h2>
+    <p>Volatility and downside risk were easier to predict than the average return. I tested a separate rule that used trend and volatility to choose between holding AAPL and staying in cash. I fixed the rule before the 2024 test and charged trading costs when exposure changed.</p>
+    <p>The rule completed 11 trades and returned 8.3% with a 9.6% maximum drawdown. Buying and holding AAPL returned 30.7%. The rule also scored lower on risk-adjusted utility, 0.044 versus 0.164. The interval for the utility difference ran from −0.36 to +0.15, so the test leaves uncertainty about the size and even the sign of that gap.</p>
+
+    <h2>What I learned</h2>
+    <p>The clearest result came from comparing forecasts on exactly the same days. The historical mean won that test. The trading question was harder. Even a useful warning about volatility can leave a strategy in cash during a rally. Applying the same rule to 13 other stocks also failed to reproduce its earlier advantage on AAPL.</p>
+    <p>The <a href="https://github.com/mengmeng12/stock-return-prediction-ml/blob/main/Stock_Prediction_Assignment.ipynb">notebook</a> includes the saved outputs, model comparisons, and experiments with reinforcement learning and a small language model. The course supplied the price data and evaluation scripts, so a full rerun requires those inputs separately.</p>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="/projects/vwap-execution/">Previous: VWAP execution research engine</a>
+      <a class="next" href="/projects/avellaneda-stoikov/">Next: Avellaneda–Stoikov market making on intraday replay</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <p>Shuchen Meng, New York</p>
+</footer>
+
+</body>
+</html>
